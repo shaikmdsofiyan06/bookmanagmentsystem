@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - SmartBooks{% endblock %}
+
+{% block content %}
+<div class="book-detail">
+    <div class="book-detail-card">
+        <img src="{{ book.image_url }}" alt="{{ book.title }}" class="book-detail-image">
+        <div class="book-detail-info">
+            <h1>{{ book.title }}</h1>
+            <p class="author">by {{ book.author }}</p>
+            <div class="book-meta">
+                <span class="genre-badge">{{ book.genre }}</span>
+                <span class="rating-badge">★ {{ book.rating }}</span>
+            </div>
+            <p class="description">{{ book.description }}</p>
+            
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('like_book', book_id=book.id) }}" class="btn {% if is_liked %}btn-danger{% else %}btn-primary{% endif %}">
+                    {{ 'Remove from Favorites' if is_liked else 'Add to Favorites' }}
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Like</a>
+            {% endif %}
+            
+            {% if current_user.is_authenticated and current_user.is_admin %}
+                <a href="{{ url_for('delete_book', book_id=book.id) }}" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete Book</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if genre_books %}
+<section class="section">
+    <h2>Books in {{ book.genre }}</h2>
+    <div class="book-grid">
+        {% for gb in genre_books %}
+            <div class="book-card">
+                <img src="{{ gb.image_url }}" alt="{{ gb.title }}" class="book-image">
+                <div class="book-info">
+                    <h3>{{ gb.title }}</h3>
+                    <p class="author">{{ gb.author }}</p>
+                    <span class="genre">{{ gb.genre }}</span>
+                    <span class="rating">★ {{ gb.rating }}</span>
+                    <a href="{{ url_for('book_detail', book_id=gb.id) }}" class="btn">View Details</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<a href="{{ url_for('index') }}" class="back-link">&larr; Back to All Books</a>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Add Book - SmartBooks{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Add New Book</h2>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" name="title" id="title" required>
+            </div>
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" name="author" id="author" required>
+            </div>
+            <div class="form-group">
+                <label for="genre">Genre</label>
+                <select name="genre" id="genre" required>
+                    <option value="">Select Genre</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="rating">Rating (0-5)</label>
+                <input type="number" name="rating" id="rating" step="0.1" min="0" max="5" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea name="description" id="description" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Add Book</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

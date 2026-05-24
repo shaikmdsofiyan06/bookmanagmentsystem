@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to SmartBooks</h1>
+    <p>Discover your next favorite book</p>
+    <form action="{{ url_for('index') }}" method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search books by title..." value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+{% if search_query %}
+    <section class="section">
+        <h2>Search Results for "{{ search_query }}"</h2>
+        {% if books %}
+            <div class="book-grid">
+                {% for book in books %}
+                    <div class="book-card">
+                        <img src="{{ book.image_url }}" alt="{{ book.title }}" class="book-image">
+                        <div class="book-info">
+                            <h3>{{ book.title }}</h3>
+                            <p class="author">{{ book.author }}</p>
+                            <span class="genre">{{ book.genre }}</span>
+                            <span class="rating">★ {{ book.rating }}</span>
+                            <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="no-results">No books found matching "{{ search_query }}"</p>
+        {% endif %}
+    </section>
+{% else %}
+    <section class="section">
+        <h2>Popular Books</h2>
+        <div class="book-grid">
+            {% for book in popular_books %}
+                <div class="book-card">
+                    <img src="{{ book.image_url }}" alt="{{ book.title }}" class="book-image">
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p class="author">{{ book.author }}</p>
+                        <span class="genre">{{ book.genre }}</span>
+                        <span class="rating">★ {{ book.rating }}</span>
+                        <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn">View Details</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>All Books</h2>
+        <div class="book-grid">
+            {% for book in books %}
+                <div class="book-card">
+                    <img src="{{ book.image_url }}" alt="{{ book.title }}" class="book-image">
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p class="author">{{ book.author }}</p>
+                        <span class="genre">{{ book.genre }}</span>
+                        <span class="rating">★ {{ book.rating }}</span>
+                        <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn">View Details</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}
